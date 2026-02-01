@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pavlok Stimulus Sender</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Pavlok Stimulus Sender</h1>
+      <p class="muted">Logs in via API (using env vars or the form), validates token, then sends stimuli.</p>
+    </header>
+
+    <section class="card">
+      <h2>1) Authenticate</h2>
+
+      <details>
+        <summary>Login with env variables (recommended)</summary>
+        <p class="muted">If you set <code>PAVLOK_EMAIL</code> and <code>PAVLOK_PASSWORD</code> in <code>.env</code>, click this button:</p>
+        <button id="loginEnvBtn">Login using .env</button>
+      </details>
+
+      <hr class="sep" />
+
+      <p class="muted">Or enter credentials manually (sent to your local server only):</p>
+      <div class="grid">
+        <label>Email
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="username" />
+        </label>
+        <label>Password
+          <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
+        </label>
+      </div>
+      <div class="row">
+        <button id="loginBtn">Login</button>
+        <button id="meBtn" class="secondary">Validate (/user)</button>
+        <button id="logoutBtn" class="secondary">Logout</button>
+      </div>
+
+      <div class="grid" style="margin-top:12px;">
+        <label>Or paste token
+          <input id="token" type="text" placeholder="Bearer … or raw token" />
+        </label>
+        <div style="display:flex;align-items:end;">
+          <button id="setTokenBtn" class="secondary">Set Token</button>
+        </div>
+      </div>
+
+      <h3>Auth response</h3>
+      <pre id="authOut" class="out"></pre>
+    </section>
+
+    <section class="card">
+      <h2>2) Send stimulus</h2>
+      <div class="grid">
+        <label>Level (1–100)
+          <input id="level" type="number" min="1" max="100" value="50" />
+        </label>
+        <label>Reason
+          <input id="reason" type="text" maxlength="200" placeholder="Why are you sending this?" />
+        </label>
+      </div>
+
+      <div class="row">
+        <button class="stim" data-type="beep">Beep</button>
+        <button class="stim" data-type="vibe">Vibe</button>
+        <button class="stim" data-type="zap">Zap</button>
+      </div>
+
+      <h3>Stimulus response</h3>
+      <pre id="stimOut" class="out"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
